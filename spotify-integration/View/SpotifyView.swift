@@ -10,6 +10,7 @@ import SwiftUI
 struct SpotifyView: View {
     @EnvironmentObject var spotifyController: SpotifyController
     @StateObject private var vibeSenseViewModel = VibeSenseViewModel()
+    @State private var showingProfile = false
 
     let trackURI = "spotify:track:38i0QcGQ9hu8PMk4QObUTj"
 
@@ -24,6 +25,24 @@ struct SpotifyView: View {
                 .padding()
             }
             .navigationTitle("Spotify + Vibe Sense")
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    if let _ = spotifyController.currentUserId {
+                        Button {
+                            showingProfile = true
+                        } label: {
+                            Text(userInitials)
+                                .font(.headline.weight(.semibold))
+                                .frame(width: 32, height: 32)
+                                .background(Circle().fill(Color.accentColor.opacity(0.15)))
+                        }
+                        .accessibilityLabel("Spotify profile \(spotifyController.currentUserName)")
+                    }
+                }
+            }
+            .sheet(isPresented: $showingProfile) {
+                profileSheet
+            }
             .onAppear {
                 vibeSenseViewModel.updateUserIdFromSpotify(spotifyController.currentUserId)
                 vibeSenseViewModel.attachSpotifyController(spotifyController)
@@ -38,30 +57,12 @@ struct SpotifyView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Spotify Controls")
                 .font(.headline)
-            Text("Track URI: \(trackURI)")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            
-            if let id = spotifyController.currentUserId {
-                Text("Signed in as \(spotifyController.currentUserName.isEmpty ? "Spotify user" : spotifyController.currentUserName) (\(id))")
-                    .font(.subheadline)
+            Button {
+                spotifyController.connectAndPlayTrack(playURI: trackURI)
+            } label: {
+                Label("Connect to Spotify", systemImage: "bolt.horizontal.circle")
             }
-
-            HStack {
-                Button {
-                    spotifyController.connectAndPlayTrack(playURI: trackURI)
-                } label: {
-                    Label("Connect & Play", systemImage: "play.circle.fill")
-                }
-                .buttonStyle(.borderedProminent)
-
-                Button {
-                    spotifyController.pauseTrack()
-                } label: {
-                    Label("Pause", systemImage: "pause.circle")
-                }
-                .buttonStyle(.bordered)
-            }
+            .buttonStyle(.borderedProminent)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
@@ -168,3 +169,40 @@ struct SpotifyView: View {
 //#Preview {
 //    SpotifyView()
 //}
+
+private extension SpotifyView {
+    var userInitials: String {
+        let name = spotifyController.currentUserName.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let first = name.split(separator: " ").first?.first {
+            return String(first).uppercased()
+        }
+        if let id = spotifyController.currentUserId?.first {
+            return String(id).uppercased()
+        }
+        return "?"
+    }
+
+    @ViewBuilder
+    var profileSheet: some View {
+        NavigationStack {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Spotify Profile")
+                    .font(.title2.weight(.semibold))
+                if let id = spotifyController.currentUserId {
+                    Text("Name: \(spotifyController.currentUserName.isEmpty ? "Spotify user" : spotifyController.currentUserName)")
+                    Text("User ID: \(id)")
+                } else {
+                    Text("Not signed in.")
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+            }
+            .padding()
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Close") { showingProfile = false }
+                }
+            }
+        }
+    }
+}
