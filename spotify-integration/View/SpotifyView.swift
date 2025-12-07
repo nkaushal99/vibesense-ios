@@ -97,6 +97,21 @@ struct SpotifyView: View {
             .padding(.vertical, 8)
             .buttonStyle(.borderedProminent)
             .buttonBorderShape(.roundedRectangle(radius: 10))
+
+            Button {
+                Task { await vibeSenseViewModel.startHealthKit() }
+            } label: {
+                Label(vibeSenseViewModel.isHealthKitStreaming ? "HealthKit Live" : "Start HealthKit", systemImage: "heart.circle")
+            }
+            .frame(maxWidth: .infinity)
+            .buttonStyle(.bordered)
+            .buttonBorderShape(.roundedRectangle(radius: 10))
+
+            if vibeSenseViewModel.isHealthKitStreaming {
+                Text("Streaming heart rate from HealthKit…")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()

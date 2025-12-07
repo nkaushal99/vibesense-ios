@@ -28,6 +28,8 @@
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Vibe Sense ingest runs on the local network.</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Heart rate data is used to send live samples to Vibe Sense.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_http._tcp</string>

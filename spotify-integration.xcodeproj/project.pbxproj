@@ -20,6 +20,7 @@
 		686119322B8D400200B1FD42 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6861192C2B8D400100B1FD42 /* AppConfig.swift */; };
 		686119332B8D400200B1FD42 /* VibeSenseClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6861192D2B8D400100B1FD42 /* VibeSenseClient.swift */; };
 		686119342B8D400200B1FD42 /* VibeSenseViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6861192E2B8D400100B1FD42 /* VibeSenseViewModel.swift */; };
+		686119372B8D4F0C00B1FD42 /* HealthKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 686119362B8D4F0C00B1FD42 /* HealthKitManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -37,6 +38,8 @@
 		6861192C2B8D400100B1FD42 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
 		6861192D2B8D400100B1FD42 /* VibeSenseClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VibeSenseClient.swift; sourceTree = "<group>"; };
 		6861192E2B8D400100B1FD42 /* VibeSenseViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VibeSenseViewModel.swift; sourceTree = "<group>"; };
+		686119362B8D4F0C00B1FD42 /* HealthKitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitManager.swift; sourceTree = "<group>"; };
+		686119352B8D4A0300B1FD42 /* spotify-integration.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "spotify-integration.entitlements"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -77,6 +80,7 @@
 				6861191E2B8BC19D00B1FD42 /* View */,
 				6861190F2B8BC13800B1FD42 /* Assets.xcassets */,
 				686119112B8BC13800B1FD42 /* Preview Content */,
+				686119352B8D4A0300B1FD42 /* spotify-integration.entitlements */,
 			);
 			path = "spotify-integration";
 			sourceTree = "<group>";
@@ -123,6 +127,7 @@
 				686119142B8BC13800B1FD42 /* Persistence.swift */,
 				6861192C2B8D400100B1FD42 /* AppConfig.swift */,
 				6861192D2B8D400100B1FD42 /* VibeSenseClient.swift */,
+				686119362B8D4F0C00B1FD42 /* HealthKitManager.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -213,6 +218,7 @@
 				686119322B8D400200B1FD42 /* AppConfig.swift in Sources */,
 				686119332B8D400200B1FD42 /* VibeSenseClient.swift in Sources */,
 				686119342B8D400200B1FD42 /* VibeSenseViewModel.swift in Sources */,
+				686119372B8D4F0C00B1FD42 /* HealthKitManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -252,6 +258,7 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_ENTITLEMENTS = "spotify-integration/spotify-integration.entitlements";
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -315,6 +322,7 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_ENTITLEMENTS = "spotify-integration/spotify-integration.entitlements";
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
