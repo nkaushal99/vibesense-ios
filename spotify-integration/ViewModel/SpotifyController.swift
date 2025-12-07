@@ -11,8 +11,8 @@ import Combine
 // Credit: https://github.com/tillhainbach/SpotifyQuickStart/blob/main/SpotifyQuickStart/SpotifyController.swift
 
 class SpotifyController: NSObject, ObservableObject, SPTAppRemotePlayerStateDelegate, SPTAppRemoteDelegate {
-    let spotifyClientID = "abc123abc123abc123abc123abc12345"
-    let spotifyRedirectURL = URL(string: "spotify-integration://spotify-login-callback")!
+    let spotifyClientID = "37cc9a0818ed4a7a98b93a933519cb1d"
+    let spotifyRedirectURL = URL(string: "spotify-ios-quick-start://spotify-login-callback")!
     var accessToken: String? = nil
     
     private var executingPause = false
