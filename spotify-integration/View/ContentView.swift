@@ -15,7 +15,7 @@ struct ContentView: View {
             NavigationLink {
                 SpotifyView()
             } label: {
-                Text("Open Spotify View")
+                Text("Open Spotify + Vibe Sense")
             }
             .padding()
         }

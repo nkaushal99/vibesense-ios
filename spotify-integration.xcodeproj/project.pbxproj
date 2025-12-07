@@ -17,6 +17,9 @@
 		686119252B8BC1E800B1FD42 /* SpotifyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 686119242B8BC1E700B1FD42 /* SpotifyView.swift */; };
 		686119272B8BC2DC00B1FD42 /* SpotifyController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 686119262B8BC2DC00B1FD42 /* SpotifyController.swift */; };
 		6861192A2B8BC32600B1FD42 /* SpotifyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 686119292B8BC32600B1FD42 /* SpotifyiOS */; };
+		686119322B8D400200B1FD42 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6861192C2B8D400100B1FD42 /* AppConfig.swift */; };
+		686119332B8D400200B1FD42 /* VibeSenseClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6861192D2B8D400100B1FD42 /* VibeSenseClient.swift */; };
+		686119342B8D400200B1FD42 /* VibeSenseViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6861192E2B8D400100B1FD42 /* VibeSenseViewModel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -31,6 +34,9 @@
 		686119242B8BC1E700B1FD42 /* SpotifyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpotifyView.swift; sourceTree = "<group>"; };
 		686119262B8BC2DC00B1FD42 /* SpotifyController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpotifyController.swift; sourceTree = "<group>"; };
 		6861192B2B8D378800B1FD42 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		6861192C2B8D400100B1FD42 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		6861192D2B8D400100B1FD42 /* VibeSenseClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VibeSenseClient.swift; sourceTree = "<group>"; };
+		6861192E2B8D400100B1FD42 /* VibeSenseViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VibeSenseViewModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -105,6 +111,7 @@
 			children = (
 				686119212B8BC1BB00B1FD42 /* ViewModel.swift */,
 				686119262B8BC2DC00B1FD42 /* SpotifyController.swift */,
+				6861192E2B8D400100B1FD42 /* VibeSenseViewModel.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -114,6 +121,8 @@
 			children = (
 				686119162B8BC13800B1FD42 /* spotify_integration.xcdatamodeld */,
 				686119142B8BC13800B1FD42 /* Persistence.swift */,
+				6861192C2B8D400100B1FD42 /* AppConfig.swift */,
+				6861192D2B8D400100B1FD42 /* VibeSenseClient.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -201,6 +210,9 @@
 				686119182B8BC13800B1FD42 /* spotify_integration.xcdatamodeld in Sources */,
 				6861190C2B8BC13600B1FD42 /* spotify_integrationApp.swift in Sources */,
 				686119252B8BC1E800B1FD42 /* SpotifyView.swift in Sources */,
+				686119322B8D400200B1FD42 /* AppConfig.swift in Sources */,
+				686119332B8D400200B1FD42 /* VibeSenseClient.swift in Sources */,
+				686119342B8D400200B1FD42 /* VibeSenseViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

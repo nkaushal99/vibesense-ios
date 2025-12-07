@@ -9,25 +9,132 @@ import SwiftUI
 
 struct SpotifyView: View {
     @EnvironmentObject var spotifyController: SpotifyController
-    
+    @StateObject private var vibeSenseViewModel = VibeSenseViewModel()
+
     let trackURI = "spotify:track:38i0QcGQ9hu8PMk4QObUTj"
-    
+
     var body: some View {
-        VStack {
-            Button {
-                spotifyController.connectAndPlayTrack(playURI: trackURI)
-            } label: {
-                Text("connectAndPlay()")
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    spotifySection
+                    vibeSenseSection
+                    suggestionSection
+                }
+                .padding()
             }
-            .padding()
-            
-            Button {
-                spotifyController.pauseTrack()
-            } label: {
-                Text("pauseTrack()")
-            }
-            .padding()
+            .navigationTitle("Spotify + Vibe Sense")
         }
+    }
+
+    private var spotifySection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Spotify Controls")
+                .font(.headline)
+            Text("Track URI: \(trackURI)")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+
+            HStack {
+                Button {
+                    spotifyController.connectAndPlayTrack(playURI: trackURI)
+                } label: {
+                    Label("Connect & Play", systemImage: "play.circle.fill")
+                }
+                .buttonStyle(.borderedProminent)
+
+                Button {
+                    spotifyController.pauseTrack()
+                } label: {
+                    Label("Pause", systemImage: "pause.circle")
+                }
+                .buttonStyle(.bordered)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .background(Color(.secondarySystemBackground))
+        .cornerRadius(12)
+    }
+
+    private var vibeSenseSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Vibe Sense Ingest")
+                .font(.headline)
+
+            HStack {
+                Text("User ID")
+                TextField("default", text: $vibeSenseViewModel.userId)
+                    .textFieldStyle(.roundedBorder)
+            }
+
+            VStack(alignment: .leading) {
+                HStack {
+                    Text("BPM: \(Int(vibeSenseViewModel.bpm))")
+                    Spacer()
+                }
+                Slider(value: $vibeSenseViewModel.bpm, in: 50...180, step: 1)
+            }
+
+            HStack {
+                Text("Mood")
+                TextField("optional", text: $vibeSenseViewModel.mood)
+                    .textFieldStyle(.roundedBorder)
+            }
+
+            Button {
+                Task { await vibeSenseViewModel.sendHeart() }
+            } label: {
+                if vibeSenseViewModel.isSending {
+                    ProgressView()
+                        .progressViewStyle(.circular)
+                        .tint(.white)
+                } else {
+                    Label("Send to Vibe Sense", systemImage: "waveform.path.ecg")
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 8)
+            .buttonStyle(.borderedProminent)
+            .buttonBorderShape(.roundedRectangle(radius: 10))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .background(Color(.secondarySystemBackground))
+        .cornerRadius(12)
+    }
+
+    private var suggestionSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Vibe Sense Suggestion")
+                .font(.headline)
+
+            if let suggestion = vibeSenseViewModel.suggestion {
+                Text("Mood: \(suggestion.mood ?? "–")")
+                Text("Action: \(suggestion.suggested_action ?? "–")")
+                Text("Query: \(suggestion.search_query ?? "–")")
+                if let reason = suggestion.reason {
+                    Text(reason)
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                }
+            } else {
+                Text("Send heart data to see Vibe Sense suggestions.")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+            }
+
+            if !vibeSenseViewModel.statusMessage.isEmpty {
+                Divider()
+                Text(vibeSenseViewModel.statusMessage)
+                    .font(.footnote)
+                    .foregroundColor(.secondary)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .background(Color(.secondarySystemBackground))
+        .cornerRadius(12)
     }
 }
 
