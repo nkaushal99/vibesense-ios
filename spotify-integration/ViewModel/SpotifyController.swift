@@ -15,6 +15,9 @@ class SpotifyController: NSObject, ObservableObject, SPTAppRemotePlayerStateDele
     let spotifyRedirectURL = URL(string: "spotify-ios-quick-start://spotify-login-callback")!
     var accessToken: String? = nil
     
+    @Published var currentUserName: String = ""
+    @Published var currentUserId: String? = nil
+    
     private var executingPause = false
     private var executingGetPlayerState = false
     private var reconnectRequired = false
@@ -174,8 +177,33 @@ class SpotifyController: NSObject, ObservableObject, SPTAppRemotePlayerStateDele
         if let accessToken = parameters?[SPTAppRemoteAccessTokenKey] {
             appRemote.connectionParameters.accessToken = accessToken
             self.accessToken = accessToken
+            Task { await fetchCurrentUser(accessToken: accessToken) }
         } else if let errorDescription = parameters?[SPTAppRemoteErrorDescriptionKey] {
             print(errorDescription)
+        }
+    }
+    
+    private func fetchCurrentUser(accessToken: String) async {
+        struct SpotifyCurrentUser: Decodable {
+            let id: String
+            let display_name: String?
+        }
+        
+        var request = URLRequest(url: URL(string: "https://api.spotify.com/v1/me")!)
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        do {
+            let (data, response) = try await URLSession.shared.data(for: request)
+            guard (response as? HTTPURLResponse)?.statusCode == 200 else {
+                print("Failed to fetch user profile. HTTP \((response as? HTTPURLResponse)?.statusCode ?? -1)")
+                return
+            }
+            let user = try JSONDecoder().decode(SpotifyCurrentUser.self, from: data)
+            await MainActor.run {
+                self.currentUserName = user.display_name ?? "Spotify user"
+                self.currentUserId = user.id
+            }
+        } catch {
+            print("User profile fetch error: \(error.localizedDescription)")
         }
     }
     

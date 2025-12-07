@@ -26,6 +26,12 @@ final class VibeSenseViewModel: ObservableObject {
         }
     }
 
+    func updateUserIdFromSpotify(_ id: String?) {
+        if let id, !id.isEmpty {
+            userId = id
+        }
+    }
+
     func startHealthKit() async {
         do {
             try await healthManager.startHeartRateStreaming()

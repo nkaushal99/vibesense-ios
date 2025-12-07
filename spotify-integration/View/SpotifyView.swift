@@ -24,6 +24,12 @@ struct SpotifyView: View {
                 .padding()
             }
             .navigationTitle("Spotify + Vibe Sense")
+            .onAppear {
+                vibeSenseViewModel.updateUserIdFromSpotify(spotifyController.currentUserId)
+            }
+            .onReceive(spotifyController.$currentUserId) { id in
+                vibeSenseViewModel.updateUserIdFromSpotify(id)
+            }
         }
     }
 
@@ -34,6 +40,11 @@ struct SpotifyView: View {
             Text("Track URI: \(trackURI)")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+            
+            if let id = spotifyController.currentUserId {
+                Text("Signed in as \(spotifyController.currentUserName.isEmpty ? "Spotify user" : spotifyController.currentUserName) (\(id))")
+                    .font(.subheadline)
+            }
 
             HStack {
                 Button {
