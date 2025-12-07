@@ -14,6 +14,7 @@ final class VibeSenseViewModel: ObservableObject {
     private let client = VibeSenseClient()
     private let healthManager = HealthKitManager()
     private var lastAutoSend: Date?
+    private weak var spotifyController: SpotifyController?
 
     init() {
         healthManager.onHeartRate = { [weak self] bpm, _ in
@@ -24,6 +25,10 @@ final class VibeSenseViewModel: ObservableObject {
             guard let self else { return }
             Task { @MainActor in self.statusMessage = "HealthKit error: \(error.localizedDescription)" }
         }
+    }
+
+    func attachSpotifyController(_ controller: SpotifyController?) {
+        spotifyController = controller
     }
 
     func updateUserIdFromSpotify(_ id: String?) {
@@ -57,6 +62,9 @@ final class VibeSenseViewModel: ObservableObject {
             let response = try await client.sendHeartSample(payload)
             suggestion = response.suggestion
             statusMessage = "Sent bpm \(Int(effectiveBpm))"
+            if let query = response.suggestion?.search_query, !query.isEmpty {
+                await spotifyController?.searchAndPlaySuggestedPlaylist(query: query)
+            }
         } catch {
             statusMessage = "Ingest failed: \(error.localizedDescription)"
         }

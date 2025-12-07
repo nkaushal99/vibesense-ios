@@ -26,6 +26,7 @@ struct SpotifyView: View {
             .navigationTitle("Spotify + Vibe Sense")
             .onAppear {
                 vibeSenseViewModel.updateUserIdFromSpotify(spotifyController.currentUserId)
+                vibeSenseViewModel.attachSpotifyController(spotifyController)
             }
             .onReceive(spotifyController.$currentUserId) { id in
                 vibeSenseViewModel.updateUserIdFromSpotify(id)
