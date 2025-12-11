@@ -4,6 +4,10 @@ struct VibeSenseIngestPayload: Codable {
     let bpm: Double
     let mood: String?
     let user_id: String?
+    let hrv_ms: Double?
+    let workout_type: String?
+    let resting_hr: Double?
+    let time_of_day: String?
 }
 
 struct VibeSenseSuggestion: Decodable {

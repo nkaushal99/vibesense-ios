@@ -6,6 +6,9 @@ final class VibeSenseViewModel: ObservableObject {
     @Published var bpm: Double = 82
     @Published var mood: String = ""
     @Published var userId: String = "default"
+    @Published var hrvMs: Double?
+    @Published var restingHr: Double?
+    @Published var workoutType: String = "unknown"
     @Published var suggestion: VibeSenseSuggestion?
     @Published var statusMessage: String = ""
     @Published var isSending: Bool = false
@@ -42,6 +45,8 @@ final class VibeSenseViewModel: ObservableObject {
             try await healthManager.startHeartRateStreaming()
             isHealthKitStreaming = true
             statusMessage = "HealthKit streaming started"
+            hrvMs = healthManager.latestHRV
+            restingHr = healthManager.latestRestingHR
         } catch {
             isHealthKitStreaming = false
             statusMessage = "HealthKit auth failed: \(error.localizedDescription)"
@@ -57,7 +62,11 @@ final class VibeSenseViewModel: ObservableObject {
             let payload = VibeSenseIngestPayload(
                 bpm: effectiveBpm,
                 mood: mood.trimmingCharacters(in: .whitespaces).isEmpty ? nil : mood,
-                user_id: userId.trimmingCharacters(in: .whitespaces).isEmpty ? nil : userId
+                user_id: userId.trimmingCharacters(in: .whitespaces).isEmpty ? nil : userId,
+                hrv_ms: hrvMs,
+                workout_type: workoutType.trimmingCharacters(in: .whitespaces).isEmpty ? nil : workoutType,
+                resting_hr: restingHr,
+                time_of_day: Self.timeOfDayBucket(for: Date())
             )
             let response = try await client.sendHeartSample(payload)
             suggestion = response.suggestion
@@ -72,6 +81,8 @@ final class VibeSenseViewModel: ObservableObject {
 
     private func handleHeartRateSample(_ bpm: Double) async {
         self.bpm = bpm
+        hrvMs = healthManager.latestHRV
+        restingHr = healthManager.latestRestingHR
 
         let now = Date()
         if let last = lastAutoSend, now.timeIntervalSince(last) < 5 {
@@ -79,5 +90,15 @@ final class VibeSenseViewModel: ObservableObject {
         }
         lastAutoSend = now
         await sendHeart(bpmOverride: bpm, showSpinner: false)
+    }
+
+    private static func timeOfDayBucket(for date: Date) -> String {
+        let hour = Calendar.current.component(.hour, from: date)
+        switch hour {
+        case 5..<12: return "morning"
+        case 12..<17: return "afternoon"
+        case 17..<22: return "evening"
+        default: return "night"
+        }
     }
 }
