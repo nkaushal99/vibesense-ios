@@ -18,6 +18,7 @@ struct VibeSenseSuggestion: Decodable {
     let search_query: String?
     let reason: String?
     let generated_at: Double?
+    let heart: VibeSenseState?
 }
 
 struct VibeSenseState: Decodable {
@@ -27,6 +28,10 @@ struct VibeSenseState: Decodable {
     let mood: String?
     let timestamp: Double?
     let playlist_hint: String?
+    let hrv_ms: Double?
+    let workout_type: String?
+    let resting_hr: Double?
+    let time_of_day: String?
 }
 
 struct VibeSenseResponse: Decodable {
