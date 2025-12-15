@@ -2,5 +2,5 @@ import Foundation
 
 enum AppConfig {
     // Backend API (Vibe Sense) base URL.
-    static let backendBaseURL = URL(string: "http://192.168.0.2:8765")!
+    static let backendBaseURL = URL(string: "https://m6ihcsfbceuuw3ylfijwsuijtq0whtdl.lambda-url.us-east-1.on.aws/")!
 }
