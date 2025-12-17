@@ -230,34 +230,41 @@ class SpotifyController: NSObject, ObservableObject, SPTAppRemotePlayerStateDele
         }
         
         struct SearchResponse: Decodable {
-            struct Playlists: Decodable {
+            struct Tracks: Decodable {
                 struct Item: Decodable { let uri: String }
                 let items: [Item]
             }
-            let playlists: Playlists
+            let tracks: Tracks
         }
         
         guard let encodedQuery = query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
-              let url = URL(string: "https://api.spotify.com/v1/search?q=\(encodedQuery)&type=playlist&limit=1") else {
+              let url = URL(string: "https://api.spotify.com/v1/search?q=\(encodedQuery)&type=track&limit=1") else {
             print("Failed to encode search query: \(query)")
             return
         }
+
+        print("Spotify search request -> query: \"\(query)\", url: \(url.absoluteString)")
         
         var request = URLRequest(url: url)
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         
         do {
             let (data, response) = try await URLSession.shared.data(for: request)
-            guard (response as? HTTPURLResponse)?.statusCode == 200 else {
-                print("Playlist search failed for query \(query). HTTP \((response as? HTTPURLResponse)?.statusCode ?? -1)")
+            let status = (response as? HTTPURLResponse)?.statusCode ?? -1
+            let bodyString = String(data: data, encoding: .utf8) ?? "<non-utf8>"
+            print("Spotify search response <- status: \(status), body: \(bodyString)")
+
+            guard status == 200 else {
+                print("Playlist search failed for query \(query). HTTP \(status)")
                 return
             }
             let decoded = try JSONDecoder().decode(SearchResponse.self, from: data)
-            guard let uri = decoded.playlists.items.first?.uri else {
+            guard let uri = decoded.tracks.items.first?.uri else {
                 print("No playlist found for suggestion query: \(query)")
                 return
             }
             self.appRemote.connectionParameters.accessToken = token
+            print("calling playback")
             await self.appRemote.authorizeAndPlayURI(uri)
         } catch {
             print("Playlist search error: \(error.localizedDescription)")

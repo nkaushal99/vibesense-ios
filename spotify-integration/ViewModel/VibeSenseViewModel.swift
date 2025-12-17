@@ -28,6 +28,14 @@ final class VibeSenseViewModel: ObservableObject {
             guard let self else { return }
             Task { @MainActor in self.statusMessage = "HealthKit error: \(error.localizedDescription)" }
         }
+        healthManager.onWorkoutType = { [weak self] type in
+            guard let self else { return }
+            Task { @MainActor in
+                if let type {
+                    self.workoutType = type
+                }
+            }
+        }
     }
 
     func attachSpotifyController(_ controller: SpotifyController?) {
@@ -47,6 +55,9 @@ final class VibeSenseViewModel: ObservableObject {
             statusMessage = "HealthKit streaming started"
             hrvMs = healthManager.latestHRV
             restingHr = healthManager.latestRestingHR
+            if let latestWorkout = healthManager.latestWorkoutType {
+                workoutType = latestWorkout
+            }
         } catch {
             isHealthKitStreaming = false
             statusMessage = "HealthKit auth failed: \(error.localizedDescription)"

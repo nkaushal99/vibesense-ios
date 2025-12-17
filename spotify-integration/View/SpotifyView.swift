@@ -11,6 +11,7 @@ struct SpotifyView: View {
     @EnvironmentObject var spotifyController: SpotifyController
     @StateObject private var vibeSenseViewModel = VibeSenseViewModel()
     @State private var showingProfile = false
+    @State private var backendURLText = AppConfig.backendBaseURL.absoluteString
 
     let trackURI = "spotify:track:38i0QcGQ9hu8PMk4QObUTj"
 
@@ -46,6 +47,7 @@ struct SpotifyView: View {
             .onAppear {
                 vibeSenseViewModel.updateUserIdFromSpotify(spotifyController.currentUserId)
                 vibeSenseViewModel.attachSpotifyController(spotifyController)
+                backendURLText = AppConfig.backendBaseURL.absoluteString
             }
             .onReceive(spotifyController.$currentUserId) { id in
                 vibeSenseViewModel.updateUserIdFromSpotify(id)
@@ -79,6 +81,25 @@ struct SpotifyView: View {
                 Text("User ID")
                 TextField("default", text: $vibeSenseViewModel.userId)
                     .textFieldStyle(.roundedBorder)
+            }
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Backend URL")
+                HStack {
+                    TextField("https://example.com", text: $backendURLText)
+                        .textFieldStyle(.roundedBorder)
+                        .autocapitalization(.none)
+                        .textInputAutocapitalization(.never)
+                        .keyboardType(.URL)
+                    Button("Save") {
+                        let success = AppConfig.setBackendBaseURL(backendURLText)
+                        vibeSenseViewModel.statusMessage = success ? "Backend URL saved" : "Invalid backend URL"
+                        backendURLText = AppConfig.backendBaseURL.absoluteString
+                    }
+                }
+                Text("Used for /ingest calls.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
 
             VStack(alignment: .leading) {

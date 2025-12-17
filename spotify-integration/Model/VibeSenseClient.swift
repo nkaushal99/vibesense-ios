@@ -38,6 +38,14 @@ struct VibeSenseResponse: Decodable {
     let status: String?
     let state: VibeSenseState?
     let suggestion: VibeSenseSuggestion?
+    let stateChanged: Bool?
+
+    private enum CodingKeys: String, CodingKey {
+        case status
+        case state
+        case suggestion
+        case stateChanged = "state_changed"
+    }
 }
 
 enum VibeSenseClientError: LocalizedError {
@@ -57,7 +65,11 @@ final class VibeSenseClient {
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try JSONEncoder().encode(payload)
+        let bodyData = try JSONEncoder().encode(payload)
+        if let bodyString = String(data: bodyData, encoding: .utf8) {
+            print("Sending /ingest payload: \(bodyString)")
+        }
+        request.httpBody = bodyData
 
         let (data, response) = try await URLSession.shared.data(for: request)
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
