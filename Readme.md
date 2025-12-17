@@ -39,6 +39,10 @@ Follow these steps:
  - Copy your `RedirectURI` and paste it in `spotifyRedirectURL` in `SpotifyController.swift`.
  - Click Edit and add your bundle identifier to the iOS Bundle IDs and click Add.
 
+**Important:** Add your own Spotify client ID and redirect URI before building. In `spotify-integration/ViewModel/SpotifyController.swift`, replace the placeholder `spotifyClientID` and `spotifyRedirectURL` values with the ones from your Spotify app settings.
+
+Backend URL is configurable at runtime: the app reads `AppConfig.backendBaseURL`, which defaults to a local URL, and you can change it from the UI (Backend URL field) to point at your own backend without rebuilding.
+
 ![spotify-create-app](images/spotify-create-app.png)
 ![spotify-app-settings](images/spotify-app-settings.png)
 
@@ -78,4 +82,3 @@ The SpotifyController class handles the integration with Spotify using the Spoti
 ### License
 
 This project is licensed under the MIT License.
-
